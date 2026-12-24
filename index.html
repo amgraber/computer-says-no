@@ -313,6 +313,7 @@
 
     // Returns the reply text, or the path object when the player wins.
     function respond(text) {
+      text = text.replace(/[\u2018\u2019]/g, "'"); // phones type curly apostrophes
       const advanced = [];
       paths.forEach((path, i) => {
         const step = path.steps[progress[i]];
